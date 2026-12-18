@@ -1,0 +1,11 @@
+{
+  "name": "a11y-design",
+  "description": "Turns a Figma flow or screenshots into a complete WCAG 2.1 AA accessibility spec (keyboard, focus order, screen reader announcements, ARIA), delivered as Markdown and HTML, with optional Figma annotation.",
+  "homepage": "https://github.com/Himanshu7o7/a11y-design-plugin",
+  "license": "MIT",
+  "version": "1.0.0",
+  "author": {
+    "name": "Himanshu Gupta"
+  },
+  "keywords": ["accessibility", "a11y", "wcag", "figma", "aria", "keyboard-navigation", "screen-reader"]
+}

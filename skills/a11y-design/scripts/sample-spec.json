@@ -1,0 +1,447 @@
+{
+  "title": "Accessibility spec: Orders list with bulk delete",
+  "scope": "Illustrative sample. The user filters and sorts a table of orders, selects rows, deletes them from a bulk bar, confirms, and sees a toast with Undo.",
+  "standard": "WCAG 2.1 AA",
+  "screens_read": "5 of 5",
+  "figma": "skipped (sample)",
+  "surfaces": [
+    {
+      "id": "A",
+      "name": "Page: Orders list",
+      "pills": [
+        "Table",
+        "Popups",
+        "Conditional toolbar"
+      ],
+      "behavior": [
+        "Behavior: normal page. Only the stops the flow touches are specced.",
+        "Initial focus: none (page load).",
+        "ARIA: landmarks `banner`, `navigation`, `main`; the page title is the h1; the table is a real `<table>` with a caption."
+      ],
+      "sections": [
+        {
+          "name": "FILTER BAR",
+          "rows": [
+            {
+              "n": "1",
+              "badge": "standard",
+              "element": "Search orders",
+              "lines": [
+                [
+                  "SCREEN READER",
+                  "\"Search orders, search, edit text, blank\""
+                ],
+                [
+                  "KEYBOARD",
+                  "Type to filter after a 300 ms pause; Esc clears the text."
+                ],
+                [
+                  "RESULTS",
+                  "Polite \"24 orders found.\" (not per keystroke)"
+                ]
+              ]
+            },
+            {
+              "n": "2",
+              "badge": "composite",
+              "element": "Status filter",
+              "lines": [
+                [
+                  "SCREEN READER",
+                  "\"Status, combo box, collapsed, All\""
+                ],
+                [
+                  "KEYBOARD",
+                  "Enter, Space or Down Arrow opens; Esc closes and returns here."
+                ],
+                [
+                  "RESULTS",
+                  "Polite \"Status filter: Paid. 12 orders found.\""
+                ]
+              ]
+            },
+            {
+              "n": "2.1",
+              "badge": "standard",
+              "element": "Option: All",
+              "lines": [
+                [
+                  "SCREEN READER",
+                  "\"All, option, selected, 1 of 3\""
+                ],
+                [
+                  "KEYBOARD",
+                  "Up and Down Arrow move; Enter selects."
+                ]
+              ]
+            },
+            {
+              "n": "2.2",
+              "badge": "standard",
+              "element": "Option: Paid",
+              "lines": [
+                [
+                  "SCREEN READER",
+                  "\"Paid, option, 2 of 3\""
+                ]
+              ]
+            },
+            {
+              "n": "3",
+              "badge": "standard",
+              "element": "Export (menu button)",
+              "lines": [
+                [
+                  "SCREEN READER",
+                  "\"Export, menu button, collapsed\""
+                ],
+                [
+                  "KEYBOARD",
+                  "Enter, Space or Down Arrow opens; focus goes to the first item; Esc closes and returns here."
+                ]
+              ]
+            },
+            {
+              "n": "3.1",
+              "badge": "standard",
+              "element": "Export as CSV",
+              "lines": [
+                [
+                  "SCREEN READER",
+                  "\"Export as CSV, menu item\""
+                ],
+                [
+                  "RESULTS",
+                  "Polite \"Export started.\""
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "name": "BULK BAR (APPEARS WHEN ONE OR MORE ROWS ARE SELECTED)",
+          "rows": [
+            {
+              "n": "4",
+              "badge": "conditional",
+              "element": "Bulk actions toolbar",
+              "lines": [
+                [
+                  "SCREEN READER",
+                  "\"Bulk actions, toolbar. 3 orders selected.\""
+                ],
+                [
+                  "KEYBOARD",
+                  "Tab enters the toolbar; Left and Right Arrow move between Archive, Delete and Clear selection; Tab exits."
+                ],
+                [
+                  "NOTE",
+                  "Placed before the table in the DOM. The selection count is a polite live region, not announced on every change."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "name": "TABLE",
+          "rows": [
+            {
+              "n": "5",
+              "badge": "standard",
+              "element": "Select all (checkbox)",
+              "lines": [
+                [
+                  "SCREEN READER",
+                  "\"Select all orders on this page, checkbox, mixed\""
+                ],
+                [
+                  "KEYBOARD",
+                  "Space toggles."
+                ],
+                [
+                  "RESULTS",
+                  "Polite \"10 orders selected.\""
+                ]
+              ]
+            },
+            {
+              "n": "6",
+              "badge": "standard",
+              "element": "Sort by Date (column header button)",
+              "lines": [
+                [
+                  "SCREEN READER",
+                  "\"Date, column header, sorted descending, button\""
+                ],
+                [
+                  "KEYBOARD",
+                  "Enter or Space cycles ascending, descending, none; focus stays on the header."
+                ],
+                [
+                  "RESULTS",
+                  "Polite \"Sorted by Date, ascending.\""
+                ]
+              ]
+            },
+            {
+              "n": "7",
+              "badge": "standard",
+              "element": "Row checkbox (repeats per row)",
+              "lines": [
+                [
+                  "SCREEN READER",
+                  "\"Select order 10482, checkbox, not checked\""
+                ],
+                [
+                  "KEYBOARD",
+                  "Space toggles."
+                ]
+              ]
+            },
+            {
+              "n": "8",
+              "badge": "conditional+composite",
+              "element": "Row actions menu button (repeats per row)",
+              "lines": [
+                [
+                  "SCREEN READER",
+                  "\"Actions for order 10482, menu button, collapsed\""
+                ],
+                [
+                  "NOTE",
+                  "The icon is hidden until row hover in the mock; it must also show when any control in the row has focus."
+                ]
+              ]
+            },
+            {
+              "n": "8.1",
+              "badge": "standard",
+              "element": "Delete",
+              "lines": [
+                [
+                  "SCREEN READER",
+                  "\"Delete order 10482, menu item\""
+                ],
+                [
+                  "RESULTS",
+                  "Opens surface B for one order."
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "callouts": [
+        {
+          "kind": "info",
+          "title": "Pattern: popups.",
+          "text": "Menus and lists are popups of the control that opens them, numbered N.1, N.2, and return focus to that control on Esc."
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Delete confirmation",
+      "pills": [
+        "Alert dialog",
+        "Focus trap"
+      ],
+      "behavior": [
+        "Behavior: opens from Delete in the bulk bar or a row menu; the page behind is inert.",
+        "Initial focus: Cancel (the safe action).",
+        "Focus trap: two buttons; Tab and Shift+Tab alternate; Esc cancels.",
+        "ARIA: `role=\"alertdialog\"` `aria-modal=\"true\"` `aria-labelledby` `aria-describedby`."
+      ],
+      "stream": [
+        "Dialog context: \"Delete 3 orders, dialog\"",
+        "Description: \"This cannot be undone after the undo window closes.\"",
+        "Focused element: \"Cancel, button\""
+      ],
+      "sections": [
+        {
+          "name": "ACTIONS",
+          "rows": [
+            {
+              "n": "1",
+              "badge": "initial",
+              "element": "Cancel",
+              "lines": [
+                [
+                  "SCREEN READER",
+                  "\"Cancel, button\""
+                ],
+                [
+                  "KEYBOARD",
+                  "Enter or Space closes; focus returns to the control that opened the dialog."
+                ]
+              ]
+            },
+            {
+              "n": "2",
+              "badge": "standard",
+              "element": "Delete 3 orders",
+              "lines": [
+                [
+                  "SCREEN READER",
+                  "\"Delete 3 orders, button\""
+                ],
+                [
+                  "KEYBOARD",
+                  "Enter or Space confirms."
+                ],
+                [
+                  "RESULTS",
+                  "Dialog closes; rows removed; polite \"3 orders deleted.\" Focus moves to the next row's checkbox, else the previous row's, else the table caption."
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Toast with action",
+      "pills": [
+        "Status message"
+      ],
+      "behavior": [
+        "Behavior: appears after deletion for 10 seconds; polite status; does not take focus.",
+        "ARIA: `role=\"status\"`."
+      ],
+      "sections": [
+        {
+          "name": "",
+          "rows": [
+            {
+              "n": "1",
+              "badge": "standard",
+              "element": "Undo",
+              "lines": [
+                [
+                  "SCREEN READER",
+                  "Live \"3 orders deleted.\" then, when reached, \"Undo, button\""
+                ],
+                [
+                  "KEYBOARD",
+                  "Tab reaches it while the toast is visible; Enter or Space restores the rows."
+                ],
+                [
+                  "RESULTS",
+                  "Polite \"3 orders restored.\" Focus moves to the first restored row's checkbox."
+                ],
+                [
+                  "NOTE",
+                  "Proposed: the same restore is also offered in a persistent \"Recently deleted\" view."
+                ]
+              ]
+            },
+            {
+              "n": "2",
+              "badge": "standard",
+              "element": "Dismiss",
+              "lines": [
+                [
+                  "SCREEN READER",
+                  "\"Dismiss, button\""
+                ],
+                [
+                  "KEYBOARD",
+                  "Enter, Space or Esc. The timer pauses while the toast has focus or hover."
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "tab_order": [
+    {
+      "surface": "A",
+      "text": "Search > Status filter (popup 2.1 > 2.2) > Export (popup 3.1) > Bulk toolbar* > Select all > Sort Date > [per row: Row checkbox > Row actions (popup 8.1)] > Previous > Next"
+    },
+    {
+      "surface": "B",
+      "text": "Cancel > Delete > wraps to Cancel"
+    },
+    {
+      "surface": "C",
+      "text": "Undo > Dismiss (while visible)"
+    }
+  ],
+  "tab_order_note": "* Dashed: in the tab order only while rows are selected.",
+  "aria": [
+    [
+      "Status filter (A2)",
+      "`role=\"combobox\"` `aria-expanded` `aria-haspopup=\"listbox\"`; options `role=\"option\"` `aria-selected`"
+    ],
+    [
+      "Bulk toolbar (A4)",
+      "`role=\"toolbar\"` `aria-label=\"Bulk actions\"`; roving tabindex"
+    ],
+    [
+      "Table",
+      "`<table>` with `<caption>`; `<th scope=\"col\">`; sorted header `aria-sort`"
+    ],
+    [
+      "Confirmation (B)",
+      "`role=\"alertdialog\"` `aria-modal=\"true\"`; page behind `inert`"
+    ],
+    [
+      "Toast (C)",
+      "`role=\"status\"`"
+    ]
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "text": "The row actions icon is hover-only. It must show on keyboard focus of any control in its row."
+    },
+    {
+      "id": "F2",
+      "text": "Sort state is shown by an arrow icon only; `aria-sort` and a text announcement are required."
+    },
+    {
+      "id": "F3",
+      "text": "Focus after deleting rows is undefined. Proposed: next row checkbox, else previous, else the table caption.",
+      "open": true
+    },
+    {
+      "id": "F4",
+      "text": "Undo exists only in the toast. Proposed: also provide a persistent \"Recently deleted\" view.",
+      "open": true
+    },
+    {
+      "id": "F5",
+      "text": "Assumed defaults: DOM order follows focus order; the page title is h1 and surface titles are h2; the page behind the confirmation is inert."
+    }
+  ],
+  "state_log": [
+    [
+      "1",
+      "Default list",
+      "Surface A stops"
+    ],
+    [
+      "2",
+      "Status filter open",
+      "Popup 2.x"
+    ],
+    [
+      "3",
+      "Three rows selected",
+      "Conditional toolbar"
+    ],
+    [
+      "4",
+      "Confirmation open",
+      "Surface B"
+    ],
+    [
+      "5",
+      "After delete, toast",
+      "Surface C, focus after deletion"
+    ]
+  ]
+}

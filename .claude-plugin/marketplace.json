@@ -1,0 +1,13 @@
+{
+  "name": "a11y-design-marketplace",
+  "owner": {
+    "name": "Himanshu Gupta"
+  },
+  "plugins": [
+    {
+      "name": "a11y-design",
+      "source": "./",
+      "description": "Generate complete WCAG 2.1 AA accessibility specs from Figma flows or screenshots."
+    }
+  ]
+}
