@@ -1,5 +1,6 @@
 {
   "name": "a11y-design-marketplace",
+  "description": "Accessibility tooling for design handoff: WCAG 2.1 AA specs (focus order, keyboard, screen reader, ARIA) from Figma flows or screenshots, delivered as Markdown and HTML.",
   "owner": {
     "name": "Himanshu Gupta"
   },
