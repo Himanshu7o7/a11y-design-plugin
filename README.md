@@ -9,6 +9,15 @@ A Claude plugin for **WCAG 2.1 Level AA** accessibility work, from design or fro
 
 It gives design and development guidance. It does not certify that a product conforms to WCAG.
 
+## Commands
+
+| Command | What it does |
+|---|---|
+| `/a11y-design:spec <Figma link or screenshots>` | Accessibility spec from a design |
+| `/a11y-design:review <file, folder or local URL>` | Accessibility review of code or a running app |
+
+Asking in plain words works too.
+
 ## Code review
 
 Ask:
@@ -64,6 +73,7 @@ The plugin is instructions plus one local Python script, which builds the Markdo
 ```
 .claude-plugin/plugin.json        plugin manifest
 .claude-plugin/marketplace.json   makes the repo installable as a marketplace
+commands/                         /a11y-design:spec and /a11y-design:review
 skills/a11y-design/SKILL.md       the skill
 skills/a11y-design/scripts/       build_preview.py (md + html from one JSON spec), sample-spec.json
 skills/a11y-design/references/    code review, reading the flow, keyboard patterns, announcement strings,

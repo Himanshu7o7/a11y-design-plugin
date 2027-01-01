@@ -3,7 +3,7 @@
   "description": "WCAG 2.1 AA accessibility help from design or code: specs from Figma flows or screenshots, and code reviews with suggested changes.",
   "homepage": "https://github.com/Himanshu7o7/a11y-design-plugin",
   "license": "MIT",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "author": {
     "name": "Himanshu Gupta"
   },
