@@ -1,6 +1,6 @@
 ---
 name: a11y-design
-description: "Creates complete WCAG 2.1 Level AA accessibility specs from a shared Figma flow or screenshots: focus order, keyboard behavior, screen reader announcements, ARIA attributes, live regions and open findings. Every run delivers both a Markdown file and an HTML preview built from one source; optionally writes numbered badges and a spec card into the Figma file when the user's Figma plan allows it. Use whenever the user shares a Figma link, mock or screenshots and asks for accessibility work: 'a11y spec', 'accessibility annotations', 'keyboard navigation spec', 'screen reader spec', 'focus order', 'ARIA spec', 'WCAG review', or 'a11y audit this design'."
+description: "Accessibility work for web UI against WCAG 2.1 Level AA, from a design or from code. From a Figma flow or screenshots: a spec (focus order, keyboard behavior, screen reader announcements, ARIA, open findings) as Markdown and HTML, with optional Figma annotation. From code or a running local app: an accessibility review with findings by file and line and suggested changes. Use when the user asks for an 'a11y spec', 'accessibility annotations', 'focus order', 'ARIA spec', 'screen reader spec', 'WCAG review', 'a11y audit this design', 'review my code for accessibility', 'a11y review of this component' or 'fix accessibility issues'."
 ---
 
 # A11y design annotation
@@ -15,10 +15,20 @@ This skill is self-contained. Everything it needs is in `references/`.
 
 $ARGUMENTS
 
+## Pick the path
+
+| The user gives | Path |
+|---|---|
+| Figma link, mock or screenshots | **Design spec**: everything below, Steps 0 to 6 |
+| Code, a component, a folder, a repository or a running local app | **Code review**: follow `references/code-review.md` instead of Steps 0 to 6 |
+
+If it is unclear which they want, ask. The quality bar, guardrails and "Do not" list below are written for the design spec; `code-review.md` has its own for code.
+
 ## Reference files (read as needed)
 
 | File | Read it when |
 |---|---|
+| `references/code-review.md` | The input is code or a running app |
 | `references/reading-the-flow.md` | Step 1, always. How to read a flow economically (Figma or screenshots), budgets, large outputs, multi-state flows |
 | `references/keyboard-patterns.md` | Always. Global keys, focus order rules, dialogs, container model, menus, tabs, search, editors, date pickers, grids, uploads |
 | `references/screen-reader-strings.md` | Always. Announcement anatomy, templates, disabled patterns, live regions, errors, toasts |
@@ -102,9 +112,9 @@ Bold rows are the ones most often missed.
 1. Write the spec as **one JSON file** in the format in `references/spec-schema.md`.
 2. Run the builder, which writes both files from that one source so they can never disagree and always use the same layout:
 
-   `python3 scripts/build_preview.py spec.json --out-dir <project folder> --name a11y-spec-{flow-name}`
+   `python3 "${CLAUDE_SKILL_DIR}/scripts/build_preview.py" spec.json --out-dir <project folder> --name a11y-spec-{flow-name}`
 
-   (`scripts/` sits next to `SKILL.md`; use the installed skill's path.) It writes `a11y-spec-{flow-name}.md` and `a11y-spec-{flow-name}.html`, prints the counts, and refuses to overwrite existing files. Do not hand-write or restyle either file; the layout is fixed by the script. See `scripts/sample-spec.json` for a complete example.
+   (If `${CLAUDE_SKILL_DIR}` was not filled in by the host, use the folder that holds this `SKILL.md`.) It writes `a11y-spec-{flow-name}.md` and `a11y-spec-{flow-name}.html`, prints the counts, and refuses to overwrite existing files. Do not hand-write or restyle either file; the layout is fixed by the script. See `scripts/sample-spec.json` for a complete example.
 3. **Claude Code or any host with file access:** link **both** files in the final message and tell the user the HTML opens in any browser and has Copy and Download buttons for the Markdown.
 4. **Chat apps with widgets or artifacts:** also render the preview in chat (widget or artifact) in the same layout, and provide the Markdown with Copy and Download buttons.
 5. **If Python cannot run:** follow "No script" in `references/spec-schema.md` (build the HTML and Markdown directly from the layout in `delivery-format.md`) and say plainly which file could not be saved as a file and why.

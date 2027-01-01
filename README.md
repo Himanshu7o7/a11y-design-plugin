@@ -1,8 +1,23 @@
 # a11y-design
 
-A Claude plugin that turns a Figma flow (or screenshots) into complete **WCAG 2.1 Level AA accessibility specs**: focus order, keyboard behavior, screen reader announcements, ARIA attributes, live regions, and a list of findings and open questions. It previews the spec first, then writes numbered badges and a spec card directly into your Figma file.
+A Claude plugin for **WCAG 2.1 Level AA** accessibility work, from design or from code:
 
-## What you get
+| You give it | You get |
+|---|---|
+| A Figma link or screenshots | An accessibility spec: focus order, keyboard behavior, screen reader announcements, ARIA, live regions, findings and open questions. Numbered badges can optionally be written into your Figma file |
+| Code or a running local app | A review: findings with file and line, WCAG criterion, severity and a suggested change |
+
+It gives design and development guidance. It does not certify that a product conforms to WCAG.
+
+## Code review
+
+Ask:
+
+> review src/components for accessibility
+
+Each finding says whether it was seen in the code, seen in the running app, or still needs checking. Your source files are changed only if you then ask for fixes. Web code (HTML, CSS, JavaScript, React) is the main target; other platforms are approximate.
+
+## What you get from a design
 
 - A focus-stop inventory in logical order, with composite widgets treated as one stop
 - Per-stop **SCREEN READER**, **KEYBOARD** and **RESULTS** lines with exact announcement strings
@@ -40,6 +55,10 @@ Workflow: the skill reads the flow within your Figma budget, writes the spec, sh
 
 Figma limits MCP tool calls by plan and seat. Starter plans and View or Collab seats get a very small monthly cap; paid plans with Full or Dev seats get per-minute limits. The skill checks your plan and seat first, reads only the distinct screens it needs, and stops cleanly if a limit is hit. Pasting screenshots avoids Figma calls entirely.
 
+## Data and privacy
+
+The plugin is instructions plus one local Python script, which builds the Markdown and HTML files from a JSON spec. It has no server, hooks or telemetry of its own and collects nothing. Your designs and code are processed by Claude under your Claude plan's terms. If you give a Figma link, the Figma connector you set up reads that file, and writes to it only if you opt in. Reports are saved in your project folder.
+
 ## Layout
 
 ```
@@ -47,7 +66,7 @@ Figma limits MCP tool calls by plan and seat. Starter plans and View or Collab s
 .claude-plugin/marketplace.json   makes the repo installable as a marketplace
 skills/a11y-design/SKILL.md       the skill
 skills/a11y-design/scripts/       build_preview.py (md + html from one JSON spec), sample-spec.json
-skills/a11y-design/references/    reading the flow, keyboard patterns, announcement strings,
+skills/a11y-design/references/    code review, reading the flow, keyboard patterns, announcement strings,
                                   ARIA patterns, component recipes, design conventions,
                                   delivery format, Figma output, two worked examples
 ```
